@@ -66,18 +66,22 @@ app.post('/update', async (req, res) => {
 });
 */
 
+// My Custom Object Type ID
 const CUSTOM_OBJECT_TYPE = '2-252476843';
 
+// An app.get for the homepage ("/") route
 app.get('/', (req, res) => {
     res.send('Homepage');
 });
 
+// An app.get for rendering the HTML form in a pug template called updates ("/update-cobj") route
 app.get('/update-cobj', (req, res) => {
     res.render('updates', {
         title: 'Update Custom Object Form | Integrating With HubSpot I Practicum'
     });
 });
 
+// An app.post for the route ("/update-cobj") that sends along the data captured by the HTML form
 app.post('/update-cobj', async (req, res) => {
     const url = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
 
