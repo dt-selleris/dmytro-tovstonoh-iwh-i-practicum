@@ -66,6 +66,8 @@ app.post('/update', async (req, res) => {
 });
 */
 
+const CUSTOM_OBJECT_TYPE = '2-252476843';
+
 app.get('/', (req, res) => {
     res.send('Homepage');
 });
