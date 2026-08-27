@@ -66,6 +66,10 @@ app.post('/update', async (req, res) => {
 });
 */
 
+app.get('/', (req, res) => {
+    res.send('Homepage');
+});
+
 app.get('/update-cobj', (req, res) => {
     res.render('updates', {
         title: 'Update Custom Object Form | Integrating With HubSpot I Practicum'
