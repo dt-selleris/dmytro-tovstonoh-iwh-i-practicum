@@ -87,7 +87,9 @@ app.get('/', async (req, res) => {
             }
         });
 
-        const data = resp.data.results;
+        const data = resp.data.results.sort((a, b) => {
+            return a.properties.name.localeCompare(b.properties.name);
+        });
 
         res.render('homepage', {
             title: 'Treasures',
