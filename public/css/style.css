@@ -46,6 +46,13 @@ label, input, select {
     font-size: inherit;
 }
 
+form label,
+form input,
+form select,
+form button {
+    margin-left: 1rem;
+}
+
 input[type="text"],
 input[type="number"],
 select {
