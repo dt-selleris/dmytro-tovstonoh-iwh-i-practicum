@@ -65,3 +65,27 @@ button[type="submit"] {
     display: block;
     margin-top: 15px;
 }
+
+table {
+    margin: 1rem;
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-size: 28px;
+}
+
+th {
+    background-color: #f2bcc6;
+    padding: 2px 6px;
+    border: solid 1px lightgrey;
+}
+
+td {
+    padding: 2px;
+    border: solid 1px grey;
+}
+
+a {
+    margin: 1rem;
+    display: inline-block;
+    font-size: 28px;
+}
