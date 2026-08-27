@@ -40,19 +40,28 @@ h1 {
     box-shadow: 3px 2px 6px lightgrey;
 }
 
-label, input {
+label, input, select {
     margin-top: 5px;
     display: block;
     font-size: inherit;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="number"],
+select {
     padding: .25rem;
 }
 
-input[type="submit"] {
+button[type="submit"] {
     background-color: lightgrey;
     border: none;
     padding: .375rem 1rem;
-    margin-top: 10px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: inherit;
+}
+
+.return-link {
+    display: block;
+    margin-top: 15px;
 }
