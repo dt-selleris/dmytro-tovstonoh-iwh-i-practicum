@@ -78,5 +78,30 @@ app.get('/update-cobj', (req, res) => {
     });
 });
 
+app.post('/update-cobj', async (req, res) => {
+    const url = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+
+    const body = {
+        properties: {
+            name: req.body.name,
+            color: req.body.color,
+            age: req.body.age
+        }
+    };
+
+    try {
+        await axios.post(url, body, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error.response?.data || error);
+        res.status(500).send('Error creating custom object');
+    }
+});
+
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
