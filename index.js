@@ -69,6 +69,7 @@ app.post('/update', async (req, res) => {
 // My Custom Object Type ID
 const CUSTOM_OBJECT_TYPE = '2-252476843';
 
+// Headers for the requests
 const headers = {
     Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
     'Content-Type': 'application/json'
