@@ -8,7 +8,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
-const PRIVATE_APP_ACCESS = '';
+const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
@@ -69,9 +69,34 @@ app.post('/update', async (req, res) => {
 // My Custom Object Type ID
 const CUSTOM_OBJECT_TYPE = '2-252476843';
 
+const headers = {
+    Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+    'Content-Type': 'application/json'
+};
+
 // An app.get for the homepage ("/") route
-app.get('/', (req, res) => {
-    res.send('Homepage');
+app.get('/', async (req, res) => {
+    const url = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+
+    try {
+        const resp = await axios.get(url, {
+            headers,
+            params: {
+                properties: 'name,color,age'
+            }
+        });
+
+        const data = resp.data.results;
+
+        res.render('homepage', {
+            title: 'Treasures',
+            data
+        });
+
+    } catch (error) {
+        console.error(error.response?.data || error);
+        res.status(500).send('Error retrieving custom objects');
+    }
 });
 
 // An app.get for rendering the HTML form in a pug template called updates ("/update-cobj") route
@@ -84,11 +109,6 @@ app.get('/update-cobj', (req, res) => {
 // An app.post for the route ("/update-cobj") that sends along the data captured by the HTML form
 app.post('/update-cobj', async (req, res) => {
     const url = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
-
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
 
     const body = {
         properties: {
