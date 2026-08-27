@@ -6,4 +6,18 @@ html
         link(rel="stylesheet", href="/css/style.css")
     body
         h1 Update Custom Object Form
+
+        form(action="/update-cobj" method="POST")
+            label(for="name") Name
+            input(type="text" name="name" id="name" required)
+
+            label(for="color") Color
+            select(name="color" id="color" required)
+               option(value="") Select a color
+
+            label(for="age") Age
+            input(type="number" name="age" id="age" min="0" required)
+
+            button(type="submit") Add Treasure
+
         a(href="/") Return to the homepage
